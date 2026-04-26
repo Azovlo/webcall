@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VideoCall Russia - Видеозвонки и демонстрация экрана</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="logo">
+        <span class="logo-icon">📹</span>
+        <span class="logo-text">VideoCall Russia</span>
+      </div>
+      <div class="room-info">
+        <span class="room-label">Комната:</span>
+        <span class="room-id" id="currentRoomId">-</span>
+        <button class="copy-link-btn" id="copyLinkBtn" title="Скопировать ссылку">
+          📋
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Video Grid -->
+      <div class="video-grid" id="videoGrid">
+        <!-- Local Video (Self) -->
+        <div class="video-container local" id="localVideoContainer">
+          <video id="localVideo" autoplay muted playsinline></video>
+          <div class="video-overlay">
+            <span class="username-badge" id="localUsername">Вы</span>
+            <div class="media-indicators">
+              <span class="mic-indicator active" id="localMicIndicator" title="Микрофон включен">🎤</span>
+              <span class="camera-indicator active" id="localCameraIndicator" title="Камера включена">📷</span>
+            </div>
+          </div>
+          <div class="video-status" id="localVideoStatus"></div>
+        </div>
+        
+        <!-- Remote Videos (will be added dynamically) -->
+        <!-- Template for remote video -->
+        <template id="remoteVideoTemplate">
+          <div class="video-container remote" data-user-id="">
+            <video autoplay playsinline></video>
+            <div class="video-overlay">
+              <span class="username-badge"></span>
+              <div class="media-indicators">
+                <span class="mic-indicator" title="Микрофон">🎤</span>
+                <span class="camera-indicator" title="Камера">📷</span>
+              </div>
+            </div>
+            <div class="video-status"></div>
+          </div>
+        </template>
+      </div>
+
+      <!-- Controls -->
+      <div class="controls-panel">
+        <div class="controls-main">
+          <!-- Mic Toggle -->
+          <button class="control-btn" id="micToggle" title="Включить/выключить микрофон">
+            <span class="btn-icon">🎤</span>
+            <span class="btn-text">Микрофон</span>
+          </button>
+
+          <!-- Camera Toggle -->
+          <button class="control-btn" id="cameraToggle" title="Включить/выключить камеру">
+            <span class="btn-icon">📷</span>
+            <span class="btn-text">Камера</span>
+          </button>
+
+          <!-- Screen Share -->
+          <button class="control-btn" id="screenShareBtn" title="Демонстрация экрана">
+            <span class="btn-icon">🖥️</span>
+            <span class="btn-text">Экран</span>
+          </button>
+
+          <!-- End Call -->
+          <button class="control-btn danger" id="endCallBtn" title="Завершить звонок">
+            <span class="btn-icon">📞</span>
+            <span class="btn-text">Выйти</span>
+          </button>
+        </div>
+
+        <!-- Connection Status -->
+        <div class="connection-status">
+          <span class="status-indicator" id="connectionStatus">
+            <span class="status-dot"></span>
+            <span class="status-text">Подключение...</span>
+          </span>
+        </div>
+      </div>
+    </main>
+
+    <!-- Chat Sidebar -->
+    <aside class="chat-sidebar" id="chatSidebar">
+      <div class="chat-header">
+        <h3>Чат</h3>
+        <button class="close-chat-btn" id="closeChatBtn">✕</button>
+      </div>
+      <div class="chat-messages" id="chatMessages"></div>
+      <div class="chat-input-container">
+        <input type="text" id="chatInput" placeholder="Сообщение..." maxlength="500">
+        <button class="send-chat-btn" id="sendChatBtn">➤</button>
+      </div>
+    </aside>
+
+    <!-- Toggle Chat Button -->
+    <button class="toggle-chat-btn" id="toggleChatBtn" title="Открыть чат">
+      💬
+    </button>
+
+    <!-- Join Modal -->
+    <div class="modal" id="joinModal">
+      <div class="modal-content">
+        <h2>Присоединиться к звонку</h2>
+        <div class="form-group">
+          <label for="usernameInput">Ваше имя:</label>
+          <input type="text" id="usernameInput" placeholder="Введите ваше имя" maxlength="30" required>
+        </div>
+        <div class="modal-buttons">
+          <button class="btn btn-primary" id="joinBtn">Присоединиться</button>
+        </div>
+        <p class="permissions-note">
+          ⚠️ Для звонка необходимо разрешение на использование камеры и микрофона
+        </p>
+      </div>
+    </div>
+
+    <!-- Error Modal -->
+    <div class="modal" id="errorModal">
+      <div class="modal-content">
+        <h2>Ошибка</h2>
+        <p id="errorMessage"></p>
+        <div class="modal-buttons">
+          <button class="btn btn-primary" id="closeErrorBtn">Закрыть</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/config.js"></script>
+  <script src="/js/webrtc.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>
